@@ -4,196 +4,438 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PocketRuth | Fractional CFO for UK businesses</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--brand:#5B1A2B;--brand-deep:#42101F;--on:#EADFC8;--on2:#C9B79A;--tq:#2FB3B8;--bg:light-dark(#F5F0E6,#1A1114);--sf:light-dark(#FBF8F2,#241820);--sf2:light-dark(#EEE6D8,#2E2128);--bd:light-dark(#E0D6C4,#3D2E35);--ink:light-dark(#1B1A17,#ECE6DA);--ink2:light-dark(#5C5950,#A89F93);--acc:light-dark(#0F6B71,#56C8CC);--ok:light-dark(#1B7239,#5FBF7E);--pend:light-dark(#8C5807,#E3A24A)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
-h2{font-size:clamp(28px,3.4vw,40px);color:var(--acc);margin-bottom:14px}
-h3{font-size:21px;margin-bottom:6px}
-p{margin:0 0 12px}
-a{color:var(--acc)}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-nav{background:var(--brand);color:var(--on);padding-top:env(safe-area-inset-top,0px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;min-height:60px}
-.mark{font:600 24px "Source Serif 4",Georgia,serif;color:var(--on);text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;gap:8px}
-.mark .logo{width:34px;height:34px;margin-top:-2px}
-.fmark{display:inline-flex;align-items:center;gap:6px}
-.fmark .logo{width:26px;height:26px}
-nav a.l{color:var(--on2);text-decoration:none;font-size:15px}
-nav a.l:hover{color:var(--on)}
-.btn{display:inline-block;background:var(--tq);color:#1B1A17;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:6px;white-space:nowrap}
-.btn:hover{filter:brightness(1.08)}
-.btn.sm{padding:8px 14px;font-size:15px}
-.hero{background:var(--brand);color:var(--on);padding-top:clamp(28px,4vw,56px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5vw,60px);color:var(--on)}
-.hero p.lead{font-size:18px;color:var(--on);max-width:34em;margin-top:18px}
-.hero .ctas{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}
-.hero .ctas span{color:var(--on2);font-size:15px}
-.pack{background:var(--sf);color:var(--ink);border-radius:8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);overflow:hidden}
-.pack header{background:var(--brand-deep);color:var(--on);padding:12px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
-.pack header b{font:600 16px "Source Serif 4",Georgia,serif}
-.pack .body{padding:16px 18px 18px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.tile{border:1px solid var(--bd);border-radius:6px;padding:8px 10px}
-.tile small{display:block;color:var(--ink2);font-size:13px}
-.tile b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tile i{display:block;font-style:normal;font-size:13px;color:var(--ok)}
-.tile i.adv{color:var(--pend)}
-.fig{position:relative;height:200px}
-.ptitle{font-weight:600;font-size:15px;line-height:1.3}
-.psub{font-size:12px;color:var(--ink2);margin-bottom:4px}
-.cfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.cfo div{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:16px}
-.cfo b{display:block;font:600 32px "Source Serif 4",Georgia,serif;color:var(--brand);white-space:nowrap}
-.cfo span{font-size:14px;color:var(--ink2)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%}
-.chain{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;font-size:13px}
-.chain span{border:1px solid var(--bd);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.chain span.on{background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:var(--ok)}
-.chain span.now{border-color:var(--pend);color:var(--pend)}
-.note{font-size:13px;color:var(--ink2);margin:10px 0 0}
-.hero .note{color:var(--on2);padding-bottom:4px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:6px;padding:20px}
-.card p{color:var(--ink2);margin:0}
-.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
-.intro p{font-size:17px}
-ul.ticks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
-ul.ticks li{padding-left:26px;position:relative}
-ul.ticks li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:20px;border-top:3px solid var(--acc)}
-.step{padding:18px 18px 0 0;position:relative}
-.step b{display:block;font:600 34px "Source Serif 4",Georgia,serif;color:var(--acc);margin-bottom:4px}
-.step p{color:var(--ink2);font-size:15px}
-.alt{background:var(--sf2)}
-.price b.amt{display:block;font:600 34px "Source Serif 4",Georgia,serif;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.price small{color:var(--ink2)}
-.price ul{padding-left:18px;margin:14px 0 0;color:var(--ink);font-size:15px}
-.price li{margin-bottom:6px}
-.price.feat{border:2px solid var(--acc)}
-.offer{background:var(--brand);color:var(--on)}
-.offer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center}
-.offer h2{color:var(--on)}
-.offer p{color:var(--on2);font-size:17px}
-.offer .box{border:1px solid var(--on2);border-radius:8px;padding:22px}
-.offer .box b{font:600 44px "Source Serif 4",Georgia,serif;color:var(--on);display:block}
-details{border-top:1px solid var(--bd);padding:14px 0}
-details:last-child{border-bottom:1px solid var(--bd)}
-summary{cursor:pointer;font-weight:600}
-details p{color:var(--ink2);margin:10px 0 0}
-.close{text-align:left}
-.close .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-footer{background:var(--brand-deep);color:var(--on2);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer b{color:var(--on);font-family:"Source Serif 4",Georgia,serif;font-size:18px}
-@media(max-width:900px){.hero .wrap,.intro,.offer .wrap{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav a.l{display:none}}
-@media(max-width:640px){.grid3,.grid4,.steps,ul.ticks{grid-template-columns:minmax(0,1fr)}.tile b{font-size:18px}}
-</style>
 <meta name="description" content="PocketRuth: fractional CFO services for UK startups, scale-ups, healthcare providers and founder-owned businesses, led by Ami Shah. Month-end, cash forecasts, board packs and fundraising for a fixed monthly fee.">
-<meta property="og:title" content="PocketRuth: a CFO for your business, without the full-time hire">
+<meta property="og:title" content="PocketRuth: AI-enabled finance support for UK SMEs">
 <meta property="og:description" content="Fractional CFO services for UK businesses, led by Ami Shah. Month-end, forecasts, board packs and fundraising for a fixed monthly fee.">
 <meta property="og:image" content="https://pocketruth.ai/pocketruth-icon-512.png">
 <meta property="og:url" content="https://pocketruth.ai/">
+<meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1114" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>(()=>{const d=document.documentElement;d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||sessionStorage.getItem('prIntro'))return;sessionStorage.setItem('prIntro','1')}catch(e){}d.classList.add('intro')})()</script>
+<style>
+@font-face{font-family:"Source Serif 4";src:url(/fonts/source-serif-4.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/plex-sans-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/plex-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{color-scheme:light dark;
+ --bur:#5B1A2B;--bur-deep:#42101F;--on:#EADFC8;--on2:#C9B79A;--tq:#2FB3B8;
+ --paper:light-dark(#FBF8F3,#1A1114);--white:light-dark(#FFFFFF,#231920);--sand:light-dark(#F4EEE3,#201619);--blush:light-dark(#F8F1F2,#2A1A21);
+ --rule:light-dark(#E7DECF,#3D2E35);--rule2:light-dark(#CDBFA6,#574650);
+ --ink:light-dark(#1B1A17,#ECE6DA);--ink2:light-dark(#5C5950,#A89F93);
+ --head:light-dark(#5B1A2B,#EADFC8);--acc:light-dark(#0F6B71,#56C8CC);--acc-soft:light-dark(#E4F4F4,#143A3C);--line:light-dark(#1F8F94,#2FB3B8);
+ --ok:light-dark(#1B7239,#5FBF7E);--pend:light-dark(#8C5807,#E3A24A);
+ --btn:light-dark(#5B1A2B,#2FB3B8);--btn-ink:light-dark(#FFFFFF,#1B1A17);
+ --logo-r:light-dark(#5B1A2B,#EADFC8);
+ --gut:max(5vw,16px);--ease:cubic-bezier(.22,.61,.36,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:0;color:var(--head)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 12px}
+a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--white);padding:8px 12px;border:1px solid var(--rule);z-index:20}
+.skip:focus{top:12px}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.sand{background:var(--sand)}
+.whiteb{background:var(--white)}
+.muted{color:var(--ink2)}
+.lede{font-size:18px;color:var(--ink2);max-width:40em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:4px;white-space:nowrap;transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn::after{content:"";width:14px;height:1.5px;background:currentColor;box-shadow:0 0 0 0 currentColor;transition:width .2s var(--ease)}
+.btn:hover{background:light-dark(#42101F,#56C8CC)}.btn:hover::after{width:20px}
+.btn.sm{padding:9px 16px;font-size:15px}.btn.sm::after{display:none}
+
+/* logo */
+.logo{display:block}.logo .r{fill:var(--logo-r)}.logo .k{fill:var(--line)}
+.rev .logo .r{fill:#EADFC8}.rev .logo .k{fill:#2FB3B8}
+
+/* nav */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s;padding-top:env(safe-area-inset-top,0px);padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.top.scrolled{border-bottom-color:var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.mark{display:inline-flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none;font:600 23px "Source Serif 4",Georgia,serif;color:var(--head)}
+.mark .logo{width:34px;height:34px;margin-top:-3px}
+.top a.l{color:var(--ink2);text-decoration:none;font-size:15px;position:relative}
+.top a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--line);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.top a.l:hover{color:var(--ink)}.top a.l:hover::after{transform:none}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(56px,7vw,104px);background:linear-gradient(180deg,var(--paper),var(--white) 85%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,72px);align-items:center}
+.kick{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;color:var(--acc);margin-bottom:22px}
+.kick i{display:block;width:28px;height:7px;border-block:1.5px solid var(--line)}
+.hero h1{text-wrap:balance;font-size:clamp(38px,5.2vw,66px);letter-spacing:-.025em;line-height:1.04}
+.hero .lede{margin-top:22px;font-size:clamp(17px,1.5vw,19px);color:var(--ink)}
+.pts{list-style:none;margin:26px 0 0;padding:0;max-width:34em;border-top:1px solid var(--rule)}
+.pts li{position:relative;padding:11px 0 11px 30px;border-bottom:1px solid var(--rule);font-size:clamp(16px,1.35vw,18px);line-height:1.45}
+.pts li::before{content:"";position:absolute;left:2px;top:calc(11px + .62em);width:16px;height:5px;border-block:1.5px solid var(--line);transform:translateY(-50%)}
+.ctas{display:flex;gap:18px 22px;align-items:center;flex-wrap:wrap;margin-top:30px}
+.places{display:inline-flex;align-items:center;gap:8px;color:var(--ink2);font-size:15px}
+.places::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tq);box-shadow:0 0 0 4px color-mix(in srgb,var(--tq) 22%,transparent)}
+
+/* the pack */
+.pack{background:var(--white);border:1px solid var(--rule);border-radius:6px;box-shadow:0 1px 0 var(--rule),0 24px 48px -28px light-dark(rgba(91,26,43,.28),rgba(0,0,0,.6))}
+.pack>header{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;padding:16px 20px 13px;border-bottom:1px solid var(--rule);position:relative}
+.pack>header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;border-bottom:1px solid var(--rule)}
+.pack>header b{font:600 17px "Source Serif 4",Georgia,serif;color:var(--head)}
+.pack>header span{font-size:13px;color:var(--ink2)}
+.pack .body{padding:18px 20px 18px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:16px;border-block:1px solid var(--rule)}
+.tile{padding:10px 12px 10px 0}
+.tile+.tile{padding-left:12px;border-left:1px solid var(--rule)}
+.tile small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.35}
+.tile b{display:block;font:600 24px/1.25 "IBM Plex Sans",sans-serif;white-space:nowrap;margin:3px 0 1px}
+.tile i{display:block;font-style:normal;font-size:12.5px;line-height:1.35;color:var(--ok)}
+.tile i.adv{color:var(--pend)}
+.ptitle{font-weight:600;font-size:15px;line-height:1.35}
+.psub{font-size:12.5px;color:var(--ink2);margin:1px 0 6px}
+.fig{position:relative;height:220px;touch-action:pan-y}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--white);border:1px solid var(--rule2);border-radius:4px;padding:6px 9px;font-size:12px;line-height:1.45;white-space:nowrap;opacity:0;transition:opacity .15s;box-shadow:0 6px 16px -10px rgba(0,0,0,.3)}
+.tip b{display:block;font-weight:600}
+.tip.on{opacity:1}
+.chain{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;font-size:12.5px}
+.chain span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rule2);border-radius:999px;padding:3px 10px 3px 8px;white-space:nowrap;color:var(--ink2);transition:background .35s,border-color .35s,color .35s}
+.chain span::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box;transition:background .35s}
+.chain span.on{background:light-dark(#EAF4EC,#183322);border-color:var(--ok);color:var(--ok)}
+.chain span.on::before{background:currentColor}
+.chain span.now{border-color:var(--pend);color:var(--pend)}
+.note{font-size:13px;color:var(--ink2);margin:10px 0 0}
+
+/* section heads */
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;margin-bottom:clamp(26px,3vw,40px)}
+.sh .no{font-size:14px;font-weight:500;color:var(--acc);letter-spacing:.04em}
+.sh .dr{height:6px;border-block:1.5px solid var(--line);transform-origin:left}
+.sh h2{grid-column:1/-1;margin-top:18px;max-width:20em}
+.sh p{grid-column:1/-1;margin-top:16px}
+
+/* CFO */
+.cfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,5vw,80px);align-items:start}
+.cfo .bio p{font-size:17.5px}
+.ledger{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:8px 24px 22px}
+.ledger h3{font:500 13px "IBM Plex Sans",sans-serif;color:var(--ink2);letter-spacing:.02em;padding:12px 0 10px;border-bottom:1px solid var(--rule)}
+.ledger dl{margin:0}
+.ledger .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule)}
+.ledger dt{color:var(--ink2);font-size:15px}
+.ledger dd{margin:0;font:600 30px/1 "Source Serif 4",Georgia,serif;color:var(--head);text-align:right;white-space:nowrap}
+.ledger .row:last-child{border-bottom:0;position:relative;padding-bottom:20px}
+.ledger .row:last-child::after{content:"";position:absolute;right:0;bottom:4px;width:110px;height:6px;border-block:1.5px solid var(--line);transform-origin:right}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:start}
+.svc .lede{color:var(--ink)}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;border-top:1px solid var(--rule2)}
+ul.ticks li{padding:13px 0 13px 28px;position:relative;border-bottom:1px solid var(--rule)}
+ul.ticks li::before{content:"";position:absolute;left:3px;top:19px;width:12px;height:6px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(-45deg)}
+.kinds{margin-top:clamp(48px,6vw,80px)}
+.kinds>h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.kind{border-top:2px solid var(--line);padding-top:16px}
+.kind h3{margin-bottom:8px}
+.kind p{color:var(--ink2);margin:0;font-size:15.5px}
+
+/* walk-through */
+.walk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);margin-top:8px}
+.steps{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.steps::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:1.5px;background:var(--rule)}
+.steps .rail{position:absolute;left:6px;top:10px;width:1.5px;height:0;background:var(--line);transition:height .5s var(--ease)}
+.step{position:relative;padding:4px 0 40px}
+.step::before{content:"";position:absolute;left:-27px;top:13px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule2);transition:background .3s,border-color .3s}
+.step .n{font:600 15px "IBM Plex Sans",sans-serif;color:var(--acc);display:block;margin-bottom:4px}
+.step h3{font-size:clamp(24px,2.3vw,30px);margin-bottom:8px}
+.step p{color:var(--ink2);font-size:16.5px;max-width:28em}
+.step .demo{margin-top:20px}
+.stage{display:none}
+
+/* demo cards */
+.demo{background:var(--white);border:1px solid var(--rule);border-radius:6px;box-shadow:0 18px 40px -30px light-dark(rgba(91,26,43,.3),rgba(0,0,0,.6));font-size:14px}
+.demo>header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 18px;border-bottom:1px solid var(--rule)}
+.demo>header b{font:600 16px "Source Serif 4",Georgia,serif;color:var(--head)}
+.demo>header span{font-size:12.5px;color:var(--ink2)}
+.demo .db{padding:8px 18px 16px}
+.demo .ln{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.demo .ln:last-of-type{border-bottom:0}
+.demo .src{font-size:12.5px;color:var(--ink2);border-top:1px solid var(--rule);padding-top:10px;margin:6px 0 0}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;white-space:nowrap;color:var(--ink2)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--rule2)}
+.st.live{color:var(--ok)}.st.live::before{background:var(--ok)}
+.st.up{color:var(--acc)}.st.up::before{background:transparent;border:1.5px solid var(--acc);box-sizing:border-box}
+.chk{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.chk:last-of-type{border-bottom:0}
+.chk .b{width:18px;height:18px;border:1.5px solid var(--rule2);border-radius:3px;position:relative;margin-top:2px;transition:background .3s,border-color .3s}
+.chk .b::after{content:"";position:absolute;left:4px;top:3px;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.chk.done .b{background:var(--ok);border-color:var(--ok)}
+.chk small{display:block;color:var(--ink2);font-size:12.5px}
+.meter{height:8px;border-radius:4px;background:var(--sand);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;width:98.3%;background:var(--line);border-radius:4px;transform-origin:left}
+.big{font:600 28px/1.15 "IBM Plex Sans",sans-serif}
+.repeat{border:1.5px solid var(--head);border-radius:4px;padding:12px 14px;margin:12px 0;font-family:"Source Serif 4",Georgia,serif;font-size:16px;line-height:1.45}
+.acts{display:flex;gap:10px;margin-top:4px}
+.acts span{padding:7px 14px;border-radius:4px;font-weight:600;font-size:14px;border:1px solid var(--rule2)}
+.acts span.p{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+
+/* fees */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.price{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:24px 24px 26px;transition:border-color .25s,transform .25s var(--ease)}
+.price:hover{border-color:var(--rule2)}
+.price.feat{border-top:3px solid var(--line)}
+.price .amt{display:inline-block;font:600 40px/1 "Source Serif 4",Georgia,serif;color:var(--head);margin:14px 0 0;padding-bottom:9px;position:relative}
+.price .amt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;border-block:1.5px solid var(--line);transform-origin:left}
+.price small{display:block;color:var(--ink2);font-size:14px;margin-top:8px}
+.price ul{list-style:none;padding:0;margin:18px 0 0;font-size:15px;border-top:1px solid var(--rule)}
+.price li{padding:9px 0;border-bottom:1px solid var(--rule)}
+.price li:last-child{border-bottom:0}
+.offer{margin-top:clamp(40px,5vw,64px);background:var(--blush);border:1px solid light-dark(#EBD9DD,#3D2A32);border-left:4px solid var(--bur);border-radius:6px;padding:clamp(24px,3.5vw,44px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:28px;align-items:center}
+.offer h2{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.offer p{font-size:17px;color:var(--ink)}
+.offer .box{background:var(--white);border:1px solid var(--rule);border-radius:6px;padding:22px}
+.offer .box b{display:block;font:600 44px/1 "Source Serif 4",Georgia,serif;color:var(--head)}
+.offer .box p{color:var(--ink2);font-size:15px;margin:8px 0 18px}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--rule)}
+details:first-of-type{border-top:1px solid var(--rule2)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font:600 19px/1.35 "Source Serif 4",Georgia,serif;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--acc),var(--acc)) center/14px 1.5px no-repeat,linear-gradient(var(--acc),var(--acc)) center/1.5px 14px no-repeat;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+summary:hover{color:var(--head)}
+details p{color:var(--ink2);margin:0;padding:0 40px 20px 0;font-size:16.5px}
+@supports (interpolate-size:allow-keywords){
+ :root{interpolate-size:allow-keywords}
+ details::details-content{block-size:0;overflow:hidden;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
+ details[open]::details-content{block-size:auto}
+}
+
+/* contact */
+.contact .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;border-top:1px solid var(--rule2);padding-top:clamp(32px,4vw,48px);position:relative}
+.contact .wrap::before{content:"";position:absolute;top:3px;left:0;right:0;border-top:1px solid var(--rule2)}
+.contact h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:12px}
+.contact p{color:var(--ink2);font-size:17px;margin:0}
+.contact p a{color:var(--ink);font-weight:600}
+
+/* footer */
+footer{background:var(--bur-deep);color:var(--on2);font-size:14px;padding:40px max(var(--gut),env(safe-area-inset-right,0px)) calc(36px + env(safe-area-inset-bottom,0px)) max(var(--gut),env(safe-area-inset-left,0px))}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+footer .fm{display:inline-flex;align-items:center;gap:8px;font:600 19px "Source Serif 4",Georgia,serif;color:var(--on)}
+footer .fm .logo{width:28px;height:28px;margin-top:-3px}
+footer p{margin:0 0 6px}
+footer a{color:var(--on)}
+
+/* first-load intro: paper, the R, the name, then the two rules */
+#intro{display:none}
+.intro #intro{display:flex;position:fixed;inset:0;z-index:50;background:var(--paper);align-items:center;justify-content:center;cursor:pointer;animation:introOut .55s var(--ease) 2.15s forwards}
+.intro body{overflow:hidden}
+#intro .lk{display:flex;align-items:center;gap:clamp(10px,1.6vw,18px)}
+#intro svg{width:clamp(76px,11vw,120px);height:auto;margin-top:-.12em;overflow:visible}
+#intro .r{fill:var(--logo-r);opacity:0;transform:translateY(6px);animation:introR .7s var(--ease) .15s forwards}
+#intro .k{fill:var(--line);transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:introRule .5s var(--ease) forwards}
+#intro .k1{animation-delay:.85s}#intro .k2{animation-delay:1.25s}
+#intro .nm{font:600 clamp(40px,6.4vw,72px)/1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;color:var(--head);clip-path:inset(0 100% 0 0);opacity:0;animation:introName 1s var(--ease) .55s forwards}
+@keyframes introR{to{opacity:1;transform:none}}
+@keyframes introRule{to{transform:scaleX(1)}}
+@keyframes introName{40%{opacity:1}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+.intro #intro .lk{animation:introLift .55s var(--ease) 2.15s forwards}
+@keyframes introLift{to{transform:translateY(-10px) scale(.97)}}
+
+/* motion (JS only; content always visible without JS) */
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .sh .dr,.js .ledger .row:last-child::after,.js .price .amt::after{transform:scaleX(0);transition:transform .9s var(--ease) .15s}
+.js .sh.in .dr,.js .ledger.in .row:last-child::after,.js .price.in .amt::after{transform:none}
+.js .chain.anim span{transition-delay:var(--d,0s)}
+.js .demo:not(.on) .repeat{border-color:var(--rule2)}
+.js .demo .repeat{transition:border-color .6s var(--ease) .2s}
+.js .demo:not(.on) .chk.done .b{background:transparent;border-color:var(--rule2)}
+.js .demo .chk .b{transition-delay:calc(var(--d,0s) + .25s)}
+.js .demo .meter i{transition:transform 1.2s var(--ease) .3s}
+.js .demo:not(.on) .meter i{transform:scaleX(0)}
+.js .demo:not(.on) .st.live{color:var(--ink2)}.js .demo:not(.on) .st.live::before{background:var(--rule2)}
+.js .demo .st{transition:color .3s;transition-delay:calc(var(--d,0s) + .2s)}.js .demo .st::before{transition:background .3s;transition-delay:calc(var(--d,0s) + .2s)}
+
+@media (min-width:961px){
+ .js .walk .steps .demo{display:none}
+ .js .stage{display:block;position:sticky;top:calc(50vh - 200px);align-self:start;min-height:400px}
+ .js .stage .demo{position:absolute;inset:0 0 auto 0;margin:0;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+ .js .stage .demo.vis{opacity:1;transform:none}
+ .js .step{min-height:min(54vh,520px);padding-bottom:0}
+ .js .step:last-child{min-height:0;padding-bottom:12vh}
+ .js .step .n,.js .step h3,.js .step p{transition:opacity .4s}
+ .js .step:not(.act) h3,.js .step:not(.act) p{opacity:.4}
+}
+.step.act::before{background:var(--line);border-color:var(--line)}
+
+@media (max-width:960px){
+ .hero .wrap,.cfo,.svc,.walk,.offer{grid-template-columns:minmax(0,1fr)}
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .top a.l{display:none}
+ footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ .grid3,.grid4,ul.ticks{grid-template-columns:minmax(0,1fr)}
+ .tile b{font-size:19px}
+ .tile{padding-right:8px}.tile+.tile{padding-left:8px}
+ .fig{height:200px}
+ .pack .body{padding:14px 14px 16px}.pack>header{padding:14px}
+ .ledger{padding:4px 18px 18px}.ledger dd{font-size:26px}
+ details p{padding-right:0}
+ .steps{padding-left:24px}
+ .step::before{left:-23px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .js .rv{opacity:1;transform:none}
+ .js .sh .dr,.js .ledger .row:last-child::after,.js .price .amt::after{transform:none}
+}
+</style>
 </head>
 <body>
-<nav><div class="wrap"><a class="mark" href="#top"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M25.691000000000003 70.0V65.708L32.351 65.338Q32.351 63.858000000000004 32.351 62.452V28.412Q32.351 27.006 32.351 25.6L25.691000000000003 25.156V20.864000000000004H49.075Q58.399 20.864000000000004 63.394 24.157000000000004Q68.389 27.450000000000003 68.389 33.370000000000005Q68.389 36.7 66.465 39.253Q64.541 41.806 60.841 43.323Q57.141000000000005 44.84 51.887 45.062V45.506Q55.143 45.58 57.437 46.135Q59.730999999999995 46.69 61.285 47.837Q62.839 48.984 63.838 50.908Q64.837 52.832 65.503 55.718L68.019 65.264L74.309 65.856V70.0Q73.273 70.222 72.19999999999999 70.407Q71.127 70.592 69.906 70.703Q68.685 70.814 67.279 70.814Q62.839 70.814 60.471 69.25999999999999Q58.102999999999994 67.706 57.289 63.858000000000004L55.217 54.682Q54.625 51.870000000000005 53.589 50.353Q52.553 48.836 50.925 48.207Q49.297 47.578 46.781000000000006 47.578H42.415000000000006V54.608000000000004Q42.415000000000006 58.53 42.489000000000004 62.304Q42.489000000000004 63.858000000000004 42.489000000000004 65.338L49.075 65.708V70.0ZM42.415000000000006 43.434H47.447Q51.221000000000004 43.434 53.589000000000006 42.25Q55.95700000000001 41.066 57.104000000000006 38.92Q58.251000000000005 36.774 58.251000000000005 33.962Q58.251000000000005 29.522 55.661 27.376Q53.071 25.230000000000004 47.743 25.230000000000004H42.489000000000004Q42.489000000000004 26.858000000000004 42.489000000000004 28.486000000000004Q42.415000000000006 32.334 42.415000000000006 36.182Z" fill="#EADFC8"/><rect x="24" y="80" width="52" height="3.5" fill="#2FB3B8"/><rect x="24" y="87" width="52" height="3.5" fill="#2FB3B8"/></svg>PocketRuth</a><a class="l" href="#what">What you get</a><a class="l" href="#how">How it works</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a><a class="btn sm" href="#contact">Book a call</a></div></nav>
+<div id="intro" aria-hidden="true"><div class="lk"><svg viewBox="0 0 100 100"><path class="r" d="M25.691 70V65.708L32.351 65.338Q32.351 63.858 32.351 62.452V28.412Q32.351 27.006 32.351 25.6L25.691 25.156V20.864H49.075Q58.399 20.864 63.394 24.157Q68.389 27.45 68.389 33.37Q68.389 36.7 66.465 39.253Q64.541 41.806 60.841 43.323Q57.141 44.84 51.887 45.062V45.506Q55.143 45.58 57.437 46.135Q59.731 46.69 61.285 47.837Q62.839 48.984 63.838 50.908Q64.837 52.832 65.503 55.718L68.019 65.264L74.309 65.856V70Q73.273 70.222 72.2 70.407Q71.127 70.592 69.906 70.703Q68.685 70.814 67.279 70.814Q62.839 70.814 60.471 69.26Q58.103 67.706 57.289 63.858L55.217 54.682Q54.625 51.87 53.589 50.353Q52.553 48.836 50.925 48.207Q49.297 47.578 46.781 47.578H42.415V54.608Q42.415 58.53 42.489 62.304Q42.489 63.858 42.489 65.338L49.075 65.708V70ZM42.415 43.434H47.447Q51.221 43.434 53.589 42.25Q55.957 41.066 57.104 38.92Q58.251 36.774 58.251 33.962Q58.251 29.522 55.661 27.376Q53.071 25.23 47.743 25.23H42.489Q42.489 26.858 42.489 28.486Q42.415 32.334 42.415 36.182Z"/><rect class="k k1" x="24" y="80" width="52" height="3.5"/><rect class="k k2" x="24" y="87" width="52" height="3.5"/></svg><span class="nm">PocketRuth</span></div></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<section class="hero band" id="top"><div class="wrap">
+<header class="top" id="top"><div class="wrap">
+ <a class="mark" href="#main" aria-label="PocketRuth, back to top"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path class="r" d="M25.691 70V65.708L32.351 65.338Q32.351 63.858 32.351 62.452V28.412Q32.351 27.006 32.351 25.6L25.691 25.156V20.864H49.075Q58.399 20.864 63.394 24.157Q68.389 27.45 68.389 33.37Q68.389 36.7 66.465 39.253Q64.541 41.806 60.841 43.323Q57.141 44.84 51.887 45.062V45.506Q55.143 45.58 57.437 46.135Q59.731 46.69 61.285 47.837Q62.839 48.984 63.838 50.908Q64.837 52.832 65.503 55.718L68.019 65.264L74.309 65.856V70Q73.273 70.222 72.2 70.407Q71.127 70.592 69.906 70.703Q68.685 70.814 67.279 70.814Q62.839 70.814 60.471 69.26Q58.103 67.706 57.289 63.858L55.217 54.682Q54.625 51.87 53.589 50.353Q52.553 48.836 50.925 48.207Q49.297 47.578 46.781 47.578H42.415V54.608Q42.415 58.53 42.489 62.304Q42.489 63.858 42.489 65.338L49.075 65.708V70ZM42.415 43.434H47.447Q51.221 43.434 53.589 42.25Q55.957 41.066 57.104 38.92Q58.251 36.774 58.251 33.962Q58.251 29.522 55.661 27.376Q53.071 25.23 47.743 25.23H42.489Q42.489 26.858 42.489 28.486Q42.415 32.334 42.415 36.182Z"/><rect class="k" x="24" y="80" width="52" height="3.5"/><rect class="k" x="24" y="87" width="52" height="3.5"/></svg>PocketRuth</a>
+ <a class="l" href="#cfo">Your CFO</a><a class="l" href="#what">What you get</a><a class="l" href="#how">How it works</a><a class="l" href="#pricing">Fees</a><a class="l" href="#faq">Questions</a>
+ <a class="btn sm" href="https://bookings.cloud.microsoft/book/meetpocketruth@NETORGFT21358408.onmicrosoft.com/">Book a call</a>
+</div></header>
+
+<main id="main">
+<section class="hero band"><div class="wrap">
  <div>
-  <h1>A CFO for your business, without the full-time hire.</h1>
-  <p class="lead">Ami Shah, a former CFO and institutional investor, runs your month-end, forecasts, board packs and fundraising. Our own platform does the preparation; you approve what matters.</p>
-  <div class="ctas"><a class="btn" href="#contact">Book a 30-minute call</a><span>Five founding-client places for early 2027</span></div>
+  <h1>AI-enabled finance support for UK SMEs</h1>
+  <ul class="pts">
+   <li>Full suite of CFO capability from daily operations to strategic finance</li>
+   <li>Flexible modular support suitable for businesses with £500k+ revenue</li>
+   <li>Designated human professional reviews all output</li>
+  </ul>
+  <div class="ctas"><a class="btn" href="https://bookings.cloud.microsoft/book/meetpocketruth@NETORGFT21358408.onmicrosoft.com/">Book a 30-minute call</a><span class="places">Five founding-client places for early 2027</span></div>
  </div>
  <div>
-  <div class="pack" aria-label="Sample 13-week cash forecast with three scenarios">
-   <header><b>13-week cash forecast · Dec 2026</b><span>Example Ltd · approved 4 Dec</span></header>
+  <figure class="pack" style="margin:0" aria-label="Sample 13-week cash forecast with three scenarios">
+   <header><b>13-week cash forecast</b><span>Example Ltd · actuals to 14 Dec</span></header>
    <div class="body">
     <div class="tiles">
-     <div class="tile"><small>Cash, 4 Dec</small><b>£1.42m</b><i>opening, reconciled</i></div>
+     <div class="tile"><small>Cash, 14 Dec</small><b>£1.31m</b><i>reconciled to bank</i></div>
      <div class="tile"><small>Low point, base</small><b>£0.98m</b><i>w/c 8 Feb</i></div>
      <div class="tile"><small>Low point, downside</small><b>£0.61m</b><i class="adv">£110k above covenant</i></div>
     </div>
     <div class="ptitle">Cash stays above the £500k covenant in all three cases</div>
-    <div class="psub">Weekly closing cash, £m, w/c 7 Dec 2026–1 Mar 2027 · forecast</div>
-    <div class="fig" id="cashfig" role="img" aria-label="Three scenarios over 13 weeks: upside ends near £1.42m, base low point £0.98m, downside low point £0.61m, all above the £0.5m minimum-cash covenant"></div>
-    <div class="chain"><span class="on">Prepared</span><span class="on">Reviewed by CFO</span><span class="on">Approved by you</span><span class="now">Sent to board</span></div>
+    <div class="psub">Weekly closing cash, £m · actuals to 14 Dec, forecast to 1 Mar 2027</div>
+    <div class="fig" id="cashfig" role="img" aria-label="Actual cash fell from £1.42m on 4 December to £1.31m on 14 December. From there three scenarios run to 1 March: upside ends near £1.42m, base reaches a low of £0.98m, downside a low of £0.61m, all above the £0.5m covenant."><div class="tip" id="tip" aria-hidden="true"></div></div>
+    <div class="chain" id="chain"><span class="on" style="--d:0s">Prepared</span><span class="on" style="--d:.25s">Reviewed by CFO</span><span class="on" style="--d:.5s">Approved by you</span><span class="now" style="--d:.75s">Sent to board</span></div>
    </div>
-  </div>
+  </figure>
   <p class="note">Illustrative. Sample figures.</p>
  </div>
 </div></section>
 
-<section class="band" id="cfo"><div class="wrap intro">
- <div><h2>Your CFO</h2>
-  <p>Ami Shah was CFO of a London specialist education and healthcare provider from 2022 to 2026. Revenue tripled to about £4m and EBITDA rose from breakeven to about £1.5m. She is now fractional CFO to two healthcare businesses, one an AI medtech.</p>
-  <p>Before that she spent twelve years as an investor at T. Rowe Price, Wellington Management and Newton, covering healthcare, financials and utilities. She trained as a doctor, worked in strategy at Accenture and holds an MBA from London Business School.</p></div>
+<section class="band whiteb" id="cfo"><div class="wrap">
+ <header class="sh rv"><span class="no" aria-hidden="true">01</span><span class="dr" aria-hidden="true"></span><h2>Your CFO</h2></header>
  <div class="cfo">
-  <div><b>3x</b><span>revenue growth as CFO, 2022–26</span></div>
-  <div><b>~£1.5m</b><span>EBITDA, from breakeven</span></div>
-  <div><b>12 years</b><span>as an institutional investor</span></div>
-  <div><b>2</b><span>healthcare businesses served today</span></div>
+  <div class="bio rv">
+   <p>Ami Shah was CFO of a London specialist education and healthcare provider from 2022 to 2026. Revenue tripled to about £4m and EBITDA rose from breakeven to about £1.5m. She is now fractional CFO to two healthcare businesses, one an AI medtech.</p>
+   <p>Before that she spent twelve years as an investor at T. Rowe Price, Wellington Management and Newton, covering healthcare, financials and utilities. She trained as a doctor, worked in strategy at Accenture and holds an MBA from London Business School.</p>
+  </div>
+  <div class="ledger rv">
+   <h3>The record</h3>
+   <dl>
+    <div class="row"><dt>Revenue growth as CFO, 2022–26</dt><dd>3x</dd></div>
+    <div class="row"><dt>EBITDA, from breakeven</dt><dd>~£1.5m</dd></div>
+    <div class="row"><dt>As an institutional investor</dt><dd>12 years</dd></div>
+    <div class="row"><dt>Healthcare businesses served today</dt><dd>2</dd></div>
+   </dl>
+  </div>
  </div>
 </div></section>
 
-<section class="band alt" id="what"><div class="wrap intro">
- <div><h2>What a board expects, from month one</h2><p>Most firms under 100 staff cannot justify a full-time CFO. They still need numbers they trust, a current forecast and someone watching the deadlines. We provide that for a fixed monthly fee.</p></div>
- <ul class="ticks">
-  <li>Month-end close and reconciliations</li><li>Management pack with commentary</li>
-  <li>13-week cash forecast with scenarios</li><li>Budget and rolling forecast</li>
-  <li>Sector KPIs: ARR, margins, per-site P&amp;L</li><li>Board packs and investor updates</li>
-  <li>Fundraising model, cap table, data room</li><li>Debt facilities and covenants</li>
-  <li>VAT, tax and filing calendar</li><li>EMI, grants and R&amp;D relief</li>
- </ul>
+<section class="band sand" id="what"><div class="wrap">
+ <header class="sh rv"><span class="no" aria-hidden="true">02</span><span class="dr" aria-hidden="true"></span><h2>What a board expects, from month one</h2></header>
+ <div class="svc">
+  <p class="lede rv">Most firms under 100 staff cannot justify a full-time CFO. They still need numbers they trust, a current forecast and someone watching the deadlines. We provide that for a fixed monthly fee.</p>
+  <ul class="ticks rv">
+   <li>Month-end close and reconciliations</li><li>Management pack with commentary</li>
+   <li>13-week cash forecast with scenarios</li><li>Budget and rolling forecast</li>
+   <li>Sector KPIs: ARR, margins, per-site P&amp;L</li><li>Board packs and investor updates</li>
+   <li>Fundraising model, cap table, data room</li><li>Debt facilities and covenants</li>
+   <li>VAT, tax and filing calendar</li><li>EMI, grants and R&amp;D relief</li>
+  </ul>
+ </div>
+ <div class="kinds">
+  <h3 class="rv">Four kinds of business</h3>
+  <div class="grid4">
+   <div class="kind rv"><h3>VC-backed tech</h3><p>Seed to Series B: board reporting, burn, runway and Series A readiness.</p></div>
+   <div class="kind rv"><h3>Healthcare</h3><p>Clinics, dental groups, medtech and biotech: site margins, grants, R&amp;D relief.</p></div>
+   <div class="kind rv"><h3>Founder-owned</h3><p>£500k–£30m turnover, no in-house CFO: cash, margin, stock and lenders.</p></div>
+   <div class="kind rv"><h3>Raising or selling</h3><p>Investor model, cap table, data room and due diligence, for a fixed fee.</p></div>
+  </div>
+ </div>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
- <h2>Nothing moves without your approval</h2>
- <p style="max-width:44em;color:var(--ink2);font-size:17px">We read from the systems you already use, read-only by default. Journals, payments and filings are prepared for your approval and carried out by a named person. Every figure traces back to its source.</p>
- <div class="steps">
-  <div class="step"><b>1</b><h3>Connect</h3><p>Read-only links to your ledger, bank and CRM.</p></div>
-  <div class="step"><b>2</b><h3>Onboard</h3><p>Three weeks: history reviewed, metrics and deadlines agreed.</p></div>
-  <div class="step"><b>3</b><h3>Run</h3><p>A fixed monthly calendar, reviewed by your CFO.</p></div>
-  <div class="step"><b>4</b><h3>Approve</h3><p>You sign off anything that changes the books, moves money or goes to a regulator.</p></div>
+ <header class="sh rv"><span class="no" aria-hidden="true">03</span><span class="dr" aria-hidden="true"></span><h2>Nothing moves without your approval</h2><p class="lede">We read from the systems you already use, read-only by default. Journals, payments and filings are prepared for your approval and carried out by a named person. Every figure traces back to its source.</p></header>
+ <div class="walk">
+  <ol class="steps" id="steps"><i class="rail" aria-hidden="true"></i>
+   <li class="step"><span class="n">Step 1</span><h3>Connect</h3><p>Read-only links to your ledger, bank and CRM.</p>
+    <div class="demo" aria-hidden="true"><header><b>Connections</b><span>Example Ltd</span></header><div class="db">
+     <div class="ln" style="--d:0s"><span>Xero · ledger</span><span class="st live">Connected · read-only</span></div>
+     <div class="ln" style="--d:.15s"><span>Bank statements</span><span class="st up">By upload</span></div>
+     <div class="ln" style="--d:.3s"><span>CRM pipeline</span><span class="st up">By export</span></div>
+     <div class="ln" style="--d:.45s"><span>Payroll</span><span class="st up">By export</span></div>
+     <p class="src">Nothing is posted, paid or filed from here.</p></div></div></li>
+   <li class="step"><span class="n">Step 2</span><h3>Onboard</h3><p>Three weeks: history reviewed, metrics and deadlines agreed.</p>
+    <div class="demo" aria-hidden="true"><header><b>Onboarding</b><span>Week 3 of 3</span></header><div class="db">
+     <div class="chk done" style="--d:0s"><i class="b"></i><span>History reviewed<small>Three years of accounts, tied to the filed figures</small></span></div>
+     <div class="chk done" style="--d:.2s"><i class="b"></i><span>Metrics agreed<small>Each with a written definition and an owner</small></span></div>
+     <div class="chk done" style="--d:.4s"><i class="b"></i><span>Deadlines set<small>VAT, corporation tax, confirmation statement</small></span></div>
+     <div class="chk" style="--d:.6s"><i class="b"></i><span>First management pack<small>After the next month-end</small></span></div></div></div></li>
+   <li class="step"><span class="n">Step 3</span><h3>Run</h3><p>A fixed monthly calendar, reviewed by your CFO.</p>
+    <div class="demo" aria-hidden="true"><header><b>Month-end · Nov 2026</b><span>Day 4 of 6</span></header><div class="db">
+     <div class="ln" style="--d:0s;display:block"><span class="muted" style="font-size:12.5px">Bank lines matched</span><div class="big">1,184 <span class="muted" style="font-size:15px;font-weight:400">of 1,204</span></div><div class="meter"><i></i></div><span class="muted" style="font-size:12.5px">20 queried with your finance team</span></div>
+     <div class="ln" style="--d:.3s"><span>Accruals and prepayments</span><span class="st live">Done</span></div>
+     <div class="ln" style="--d:.45s"><span>Variance commentary</span><span class="st live">Drafted</span></div>
+     <div class="ln" style="--d:.6s"><span>CFO review</span><span class="st up">Day 5</span></div></div></div></li>
+   <li class="step"><span class="n">Step 4</span><h3>Approve</h3><p>You sign off anything that changes the books, moves money or goes to a regulator.</p>
+    <div class="demo" aria-hidden="true"><header><b>For your approval</b><span>Management pack · Nov 2026</span></header><div class="db">
+     <p class="repeat" style="--d:0s">You are approving the November management pack for Example Ltd, for issue to the board on 12 December.</p>
+     <div class="acts"><span class="p">Approve</span><span>Query</span></div>
+     <div class="chain" style="margin-top:16px"><span class="on">Prepared</span><span class="on">Reviewed by CFO</span><span class="on">Approved by you</span><span class="now">Sent to board</span></div>
+     <p class="src" style="margin-top:14px">Payments and filings follow the same route and are carried out by a named person.</p></div></div></li>
+  </ol>
+  <div class="stage" id="stage" aria-hidden="true"></div>
  </div>
 </div></section>
 
-<section class="band alt"><div class="wrap">
- <h2>Four kinds of business</h2>
- <div class="grid4" style="margin-top:18px">
-  <div class="card"><h3>VC-backed tech</h3><p>Seed to Series B: board reporting, burn, runway and Series A readiness.</p></div>
-  <div class="card"><h3>Healthcare</h3><p>Clinics, dental groups, medtech and biotech: site margins, grants, R&amp;D relief.</p></div>
-  <div class="card"><h3>Founder-owned</h3><p>£2m–£30m turnover, no in-house CFO: cash, margin, stock and lenders.</p></div>
-  <div class="card"><h3>Raising or selling</h3><p>Investor model, cap table, data room and due diligence, for a fixed fee.</p></div>
+<section class="band sand" id="pricing"><div class="wrap">
+ <header class="sh rv"><span class="no" aria-hidden="true">04</span><span class="dr" aria-hidden="true"></span><h2>Fixed monthly fees</h2><p class="lede">Fractional CFOs in the UK typically charge £600–£1,500 a day. Our fees are fixed by scope and exclude VAT.</p></header>
+ <div class="grid3">
+  <div class="price rv"><h3>Essentials</h3><b class="amt">£1,750</b><small>a month, from</small><ul><li>Close and reconciliations</li><li>Monthly management pack</li><li>13-week cash forecast</li><li>Tax and filing calendar</li></ul></div>
+  <div class="price feat rv"><h3>Growth</h3><b class="amt">£3,500</b><small>a month, from</small><ul><li>Everything in Essentials</li><li>Budget, rolling forecast and scenarios</li><li>Sector KPI dashboard</li><li>Board pack and quarterly board attendance</li></ul></div>
+  <div class="price rv"><h3>Raise or exit</h3><b class="amt">£7,500</b><small>per project, from</small><ul><li>Investor model and scenarios</li><li>Cap table and dilution</li><li>Data room and due diligence</li></ul></div>
+ </div>
+ <div class="offer rv">
+  <div><h2>Founding clients: half price for three months</h2><p>Our first five clients pay 50% for three months, in return for feedback and, if content, a short case study. One month's notice either way.</p></div>
+  <div class="box"><b>5 places</b><p>for starts from January to March 2027</p><a class="btn" href="mailto:hello@pocketruth.ai?subject=Founding%20client%20place">Apply for a place</a></div>
  </div>
 </div></section>
 
-<section class="band" id="pricing"><div class="wrap">
- <h2>Fixed monthly fees</h2>
- <p style="color:var(--ink2);max-width:44em">Fractional CFOs in the UK typically charge £600–£1,500 a day. Our fees are fixed by scope and exclude VAT.</p>
- <div class="grid3" style="margin-top:18px">
-  <div class="card price"><h3>Essentials</h3><b class="amt">£1,750</b><small>a month, from</small><ul><li>Close and reconciliations</li><li>Monthly management pack</li><li>13-week cash forecast</li><li>Tax and filing calendar</li></ul></div>
-  <div class="card price feat"><h3>Growth</h3><b class="amt">£3,500</b><small>a month, from</small><ul><li>Everything in Essentials</li><li>Budget, rolling forecast and scenarios</li><li>Sector KPI dashboard</li><li>Board pack and quarterly board attendance</li></ul></div>
-  <div class="card price"><h3>Raise or exit</h3><b class="amt">£7,500</b><small>per project, from</small><ul><li>Investor model and scenarios</li><li>Cap table and dilution</li><li>Data room and due diligence</li></ul></div>
- </div>
-</div></section>
-
-<section class="offer band"><div class="wrap">
- <div><h2>Founding clients: half price for three months</h2><p>Our first five clients pay 50% for three months, in return for feedback and, if content, a short case study. One month's notice either way.</p></div>
- <div class="box"><b>5 places</b><p style="margin:6px 0 16px">for starts from January to March 2027</p><a class="btn" href="#contact">Apply for a place</a></div>
-</div></section>
-
-<section class="band alt" id="faq"><div class="wrap" style="max-width:820px">
- <h2>Questions</h2>
+<section class="band whiteb" id="faq"><div class="wrap faq">
+ <header class="sh rv"><span class="no" aria-hidden="true">05</span><span class="dr" aria-hidden="true"></span><h2>Questions</h2></header>
  <details><summary>Do you replace our bookkeeper or accountant?</summary><p>No. They carry on; we add close review, reporting, forecasting and advice.</p></details>
  <details><summary>Which systems do you work with?</summary><p>Xero today. QuickBooks, Sage, HubSpot, Stripe and payroll systems by export until connected.</p></details>
  <details><summary>Does the platform make decisions about our money?</summary><p>No. It prepares; your CFO reviews; you approve anything that changes the books, pays someone or goes to HMRC or Companies House.</p></details>
@@ -201,38 +443,114 @@ footer b{color:var(--on);font-family:"Source Serif 4",Georgia,serif;font-size:18
  <details><summary>How quickly can you start?</summary><p>Onboarding takes about three weeks. The first management pack follows the next month-end.</p></details>
 </div></section>
 
-<section class="band close" id="contact"><div class="wrap">
- <div><h2 style="margin-bottom:6px">Talk to us about your numbers</h2><p style="color:var(--ink2);margin:0">A 30-minute call; no preparation needed. Email <b>hello@pocketruth.ai</b></p></div>
- <a class="btn" href="mailto:hello@pocketruth.ai?subject=PocketRuth%20intro%20call">Book a 30-minute call</a>
+<section class="band contact" id="contact"><div class="wrap">
+ <div class="rv"><h2>Talk to us about your numbers</h2><p>A 30-minute call; no preparation needed. Choose a time that suits you, or email <a href="mailto:hello@pocketruth.ai">hello@pocketruth.ai</a>.</p></div>
+ <a class="btn rv" href="https://bookings.cloud.microsoft/book/meetpocketruth@NETORGFT21358408.onmicrosoft.com/">Book a 30-minute call</a>
 </div></section>
+</main>
 
-<footer class="band" style="padding-block:28px"><div class="wrap"><div><b class="fmark"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M25.691000000000003 70.0V65.708L32.351 65.338Q32.351 63.858000000000004 32.351 62.452V28.412Q32.351 27.006 32.351 25.6L25.691000000000003 25.156V20.864000000000004H49.075Q58.399 20.864000000000004 63.394 24.157000000000004Q68.389 27.450000000000003 68.389 33.370000000000005Q68.389 36.7 66.465 39.253Q64.541 41.806 60.841 43.323Q57.141000000000005 44.84 51.887 45.062V45.506Q55.143 45.58 57.437 46.135Q59.730999999999995 46.69 61.285 47.837Q62.839 48.984 63.838 50.908Q64.837 52.832 65.503 55.718L68.019 65.264L74.309 65.856V70.0Q73.273 70.222 72.19999999999999 70.407Q71.127 70.592 69.906 70.703Q68.685 70.814 67.279 70.814Q62.839 70.814 60.471 69.25999999999999Q58.102999999999994 67.706 57.289 63.858000000000004L55.217 54.682Q54.625 51.870000000000005 53.589 50.353Q52.553 48.836 50.925 48.207Q49.297 47.578 46.781000000000006 47.578H42.415000000000006V54.608000000000004Q42.415000000000006 58.53 42.489000000000004 62.304Q42.489000000000004 63.858000000000004 42.489000000000004 65.338L49.075 65.708V70.0ZM42.415000000000006 43.434H47.447Q51.221000000000004 43.434 53.589000000000006 42.25Q55.95700000000001 41.066 57.104000000000006 38.92Q58.251000000000005 36.774 58.251000000000005 33.962Q58.251000000000005 29.522 55.661 27.376Q53.071 25.230000000000004 47.743 25.230000000000004H42.489000000000004Q42.489000000000004 26.858000000000004 42.489000000000004 28.486000000000004Q42.415000000000006 32.334 42.415000000000006 36.182Z" fill="#EADFC8"/><rect x="24" y="80" width="52" height="3.5" fill="#2FB3B8"/><rect x="24" y="87" width="52" height="3.5" fill="#2FB3B8"/></svg>PocketRuth</b><br>Fractional CFO services for UK businesses</div><div>hello@pocketruth.ai · pocketruth.ai<br>PocketRuth is a trading name of JREMED Limited, registered in England and Wales, company 14998168. Registered office: Pilgrims, Mulberry Hill, Chilham, Canterbury CT4 8AH.<br>This site sets no cookies and collects no personal data. Fonts are served by Google Fonts.</div></div></footer>
+<footer class="rev"><div class="wrap">
+ <div><span class="fm"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path class="r" d="M25.691 70V65.708L32.351 65.338Q32.351 63.858 32.351 62.452V28.412Q32.351 27.006 32.351 25.6L25.691 25.156V20.864H49.075Q58.399 20.864 63.394 24.157Q68.389 27.45 68.389 33.37Q68.389 36.7 66.465 39.253Q64.541 41.806 60.841 43.323Q57.141 44.84 51.887 45.062V45.506Q55.143 45.58 57.437 46.135Q59.731 46.69 61.285 47.837Q62.839 48.984 63.838 50.908Q64.837 52.832 65.503 55.718L68.019 65.264L74.309 65.856V70Q73.273 70.222 72.2 70.407Q71.127 70.592 69.906 70.703Q68.685 70.814 67.279 70.814Q62.839 70.814 60.471 69.26Q58.103 67.706 57.289 63.858L55.217 54.682Q54.625 51.87 53.589 50.353Q52.553 48.836 50.925 48.207Q49.297 47.578 46.781 47.578H42.415V54.608Q42.415 58.53 42.489 62.304Q42.489 63.858 42.489 65.338L49.075 65.708V70ZM42.415 43.434H47.447Q51.221 43.434 53.589 42.25Q55.957 41.066 57.104 38.92Q58.251 36.774 58.251 33.962Q58.251 29.522 55.661 27.376Q53.071 25.23 47.743 25.23H42.489Q42.489 26.858 42.489 28.486Q42.415 32.334 42.415 36.182Z"/><rect class="k" x="24" y="80" width="52" height="3.5"/><rect class="k" x="24" y="87" width="52" height="3.5"/></svg>PocketRuth</span><p style="margin-top:8px">Fractional CFO services for UK businesses</p></div>
+ <div><p><a href="mailto:hello@pocketruth.ai">hello@pocketruth.ai</a> · pocketruth.ai</p><p>PocketRuth is a trading name of JREMED Limited, registered in England and Wales, company 14998168. Registered office: Pilgrims, Mulberry Hill, Chilham, Canterbury CT4 8AH.</p><p>This site sets no cookies. Call bookings and emails are handled as set out in our <a href="/privacy.html">privacy notice</a>.</p></div>
+</div></footer>
 
 <script>
-{
-const s=document.getElementById('cashfig');
-const lab=['4 Dec','7 Dec','14 Dec','21 Dec','28 Dec','4 Jan','11 Jan','18 Jan','25 Jan','1 Feb','8 Feb','15 Feb','22 Feb','1 Mar'];
-const up=[1.42,1.40,1.34,1.40,1.31,1.28,1.38,1.30,1.26,1.21,1.32,1.39,1.34,1.42];
-const base=[1.42,1.38,1.30,1.33,1.21,1.16,1.24,1.12,1.05,1.06,0.98,1.10,1.02,1.08];
-const down=[1.42,1.36,1.25,1.24,1.09,1.00,1.03,0.88,0.78,0.71,0.69,0.72,0.61,0.64];
-const draw=()=>{
- const W=s.clientWidth,H=s.clientHeight,ml=30,mr=W<420?62:74,mt=10,mb=22,lo=0.4,hi=1.5;
- const x=i=>ml+i*(W-ml-mr)/13,y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
- const pl=a=>a.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
- const fan=up.map((v,i)=>`${x(i)},${y(v)}`).join(' ')+' '+down.map((v,i)=>`${x(i)},${y(v)}`).reverse().join(' ');
- let o='';[0.5,1.0,1.5].forEach(v=>{o+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${ml-5}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${v.toFixed(1)}</text>`;});
- o+=`<polygon points="${fan}" fill="var(--acc)" opacity=".12"/>`;
- o+=`<line x1="${ml}" x2="${W-mr}" y1="${y(0.5)}" y2="${y(0.5)}" stroke="var(--pend)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${W-mr+5}" y="${y(0.5)+4}" font-size="11" fill="var(--pend)">Covenant</text>`;
- o+=`<polyline points="${pl(up)}" fill="none" stroke="var(--acc)" stroke-width="1.5" opacity=".7"/>`;
- o+=`<polyline points="${pl(down)}" fill="none" stroke="var(--acc)" stroke-width="1.5" opacity=".7"/>`;
- o+=`<polyline points="${pl(base)}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 4"/>`;
- o+=`<text x="${W-mr+5}" y="${y(up[13])+4}" font-size="11" fill="var(--ink2)">Upside</text><text x="${W-mr+5}" y="${y(base[13])+4}" font-size="11" fill="var(--acc)" font-weight="600">Base</text><text x="${W-mr+5}" y="${y(down[13])+4}" font-size="11" fill="var(--ink2)">Downside</text>`;
- o+=`<circle cx="${x(10)}" cy="${y(0.98)}" r="3.5" fill="var(--acc)"/><circle cx="${x(12)}" cy="${y(0.61)}" r="3.5" fill="var(--ink2)"/><text x="${x(12)}" y="${y(0.61)+16}" text-anchor="middle" font-size="11" fill="var(--ink2)" style="paint-order:stroke;stroke:var(--sf);stroke-width:4px">£0.61m</text>`;
- [0,6,13].forEach(i=>{o+=`<text x="${x(i)}" y="${H-5}" text-anchor="${i===0?'start':i===13?'end':'middle'}" font-size="11" fill="var(--ink2)">${lab[i]}</text>`;});
- s.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`;
-};
-const ro=new ResizeObserver(draw);ro.observe(s);
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const D=document.documentElement,intro=document.getElementById('intro');
+const endIntro=()=>{if(!D.classList.contains('intro'))return;D.classList.remove('intro');dispatchEvent(new Event('introdone'))};
+if(D.classList.contains('intro')){
+ intro.addEventListener('animationend',e=>{if(e.animationName==='introOut')endIntro()});
+ setTimeout(endIntro,3200);
+ const skip=()=>{intro.style.transition='opacity .25s';intro.style.opacity=0;setTimeout(endIntro,250)};
+ intro.addEventListener('click',skip);addEventListener('keydown',skip,{once:true});addEventListener('wheel',skip,{once:true,passive:true});addEventListener('touchmove',skip,{once:true,passive:true});
 }
+const reduced=()=>RM.matches;
+
+/* nav hairline once scrolled */
+const top=document.getElementById('top');
+const onScroll=()=>top.classList.toggle('scrolled',scrollY>8);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* reveals */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px',threshold:.12});
+document.querySelectorAll('.rv,.ledger,.price').forEach(el=>io.observe(el));
+
+/* hero chart */
+const s=document.getElementById('cashfig'),tip=document.getElementById('tip'),chain=document.getElementById('chain');
+const lab=['4 Dec','7 Dec','14 Dec','21 Dec','28 Dec','4 Jan','11 Jan','18 Jan','25 Jan','1 Feb','8 Feb','15 Feb','22 Feb','1 Mar'];
+const T=2; /* index of today: actuals to here */
+const up  =[1.42,1.37,1.31,1.38,1.31,1.28,1.38,1.30,1.26,1.21,1.32,1.39,1.34,1.42];
+const base=[1.42,1.37,1.31,1.33,1.21,1.16,1.24,1.12,1.05,1.06,0.98,1.10,1.02,1.08];
+const down=[1.42,1.37,1.31,1.24,1.09,1.00,1.03,0.88,0.78,0.71,0.69,0.72,0.61,0.64];
+let played=false,geo=null;
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,ml=30,mr=W<420?60:72,mt=18,mb=22,lo=0.4,hi=1.5;
+ const x=i=>ml+i*(W-ml-mr)/13,y=v=>mt+(hi-v)/(hi-lo)*(H-mt-mb);
+ geo={x,y,ml,mr,W,H,mt,mb};
+ const pl=(a,f=0,t=13)=>a.slice(f,t+1).map((v,i)=>`${x(i+f)},${y(v)}`).join(' ');
+ const fan=pl(up,T)+' '+down.slice(T).map((v,i)=>`${x(i+T)},${y(v)}`).reverse().join(' ');
+ let o=`<defs><clipPath id="cA"><rect id="rA" x="0" y="0" height="${H}" width="0"/></clipPath><clipPath id="cF"><rect id="rF" x="${x(T)}" y="0" height="${H}" width="0"/></clipPath><clipPath id="cC"><rect id="rC" x="0" y="0" height="${H}" width="0"/></clipPath></defs>`;
+ o+=`<g class="g0">`;[0.5,1.0,1.5].forEach(v=>{o+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${v.toFixed(1)}</text>`});
+ [0,6,13].forEach(i=>{o+=`<text x="${x(i)}" y="${H-5}" text-anchor="${i===0?'start':i===13?'end':'middle'}" font-size="11" fill="var(--ink2)">${lab[i]}</text>`});
+ o+=`<line x1="${x(T)}" x2="${x(T)}" y1="${mt-12}" y2="${H-mb}" stroke="var(--rule2)" stroke-dasharray="2 3"/><text x="${x(T)+5}" y="${mt-4}" font-size="11" fill="var(--ink2)">Today</text></g>`;
+ o+=`<g clip-path="url(#cC)"><line x1="${ml}" x2="${W-mr}" y1="${y(0.5)}" y2="${y(0.5)}" stroke="var(--pend)" stroke-width="1.5" stroke-dasharray="4 3"/></g>`;
+ o+=`<g clip-path="url(#cA)"><polyline points="${pl(base,0,T)}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>${[0,1,2].map(i=>`<circle cx="${x(i)}" cy="${y(base[i])}" r="2.5" fill="var(--ink)"/>`).join('')}</g>`;
+ o+=`<g clip-path="url(#cF)"><polygon points="${fan}" fill="var(--line)" opacity=".13"/><polyline points="${pl(up,T)}" fill="none" stroke="var(--line)" stroke-width="1.5" opacity=".75"/><polyline points="${pl(down,T)}" fill="none" stroke="var(--line)" stroke-width="1.5" opacity=".75"/><polyline points="${pl(base,T)}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 4"/></g>`;
+ o+=`<g class="gL"><text x="${W-mr+6}" y="${y(0.5)+4}" font-size="11" fill="var(--pend)">Covenant</text><text x="${W-mr+6}" y="${y(up[13])+4}" font-size="11" fill="var(--ink2)">Upside</text><text x="${W-mr+6}" y="${y(base[13])+4}" font-size="11" fill="var(--acc)" font-weight="600">Base</text><text x="${W-mr+6}" y="${y(down[13])+4}" font-size="11" fill="var(--ink2)">Downside</text>`;
+ o+=`<circle cx="${x(10)}" cy="${y(0.98)}" r="3.5" fill="var(--acc)"/><circle cx="${x(12)}" cy="${y(0.61)}" r="3.5" fill="var(--ink2)"/><text x="${x(12)-8}" y="${y(0.61)+4}" text-anchor="end" font-size="11" fill="var(--ink2)" style="paint-order:stroke;stroke:var(--white);stroke-width:4px">£0.61m</text></g>`;
+ o+=`<line id="xh" y1="${mt}" y2="${H-mb}" stroke="var(--ink2)" stroke-width="1" opacity="0"/>`;
+ const svg=s.querySelector('svg');if(svg)svg.remove();
+ s.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${o}</svg>`);
+ const full=()=>{s.querySelector('#rA').setAttribute('width',x(T)+4);s.querySelector('#rF').setAttribute('width',W-x(T));s.querySelector('#rC').setAttribute('width',W);};
+ if(played||reduced()){full();played=true;s.querySelectorAll('.g0,.gL').forEach(g=>g.style.opacity=1)}
+ else{s.querySelectorAll('.g0,.gL').forEach(g=>{g.style.opacity=0;g.style.transition='opacity .6s'})}
+};
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const play=()=>{
+ if(played)return;played=true;
+ const {x,W}=geo,rA=s.querySelector('#rA'),rF=s.querySelector('#rF'),rC=s.querySelector('#rC'),g0=s.querySelector('.g0'),gL=s.querySelector('.gL');
+ g0.style.opacity=1;
+ chain.classList.add('anim');const cs=[...chain.children];cs.forEach(c=>{c.dataset.c=c.className;c.className=''});
+ const t0=performance.now();
+ const seg=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d));
+ const step=n=>{const t=n-t0;
+  rC.setAttribute('width',W*ease(seg(t,250,700)));
+  rA.setAttribute('width',(x(T)+4)*ease(seg(t,650,600)));
+  rF.setAttribute('width',(W-x(T))*ease(seg(t,1250,1300)));
+  if(t>2300){gL.style.opacity=1;cs.forEach(c=>c.className=c.dataset.c)}
+  if(t<2700)requestAnimationFrame(step);
+ };requestAnimationFrame(step);
+};
+new ResizeObserver(draw).observe(s);
+const goChart=()=>{if(!reduced())setTimeout(play,250)};
+const hio=new IntersectionObserver(es=>{if(es[0].isIntersecting){hio.disconnect();D.classList.contains('intro')?addEventListener('introdone',goChart,{once:true}):goChart()}},{threshold:.35});
+hio.observe(s);
+
+/* chart: read the week under the pointer */
+const near=cx=>{const{x}=geo;let b=0,d=1e9;for(let i=0;i<14;i++){const k=Math.abs(x(i)-cx);if(k<d){d=k;b=i}}return b};
+s.addEventListener('pointermove',e=>{
+ if(!played||!geo)return;const r=s.getBoundingClientRect(),i=near(e.clientX-r.left),{x}=geo,xh=s.querySelector('#xh');
+ xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('opacity',.35);
+ tip.innerHTML=i<=T?`<b>${i===T?'Today':'w/c '+lab[i]} · actual</b>£${base[i].toFixed(2)}m`:`<b>w/c ${lab[i]} · forecast</b>Upside £${up[i].toFixed(2)}m<br>Base £${base[i].toFixed(2)}m<br>Downside £${down[i].toFixed(2)}m`;
+ const tw=tip.offsetWidth;let left=x(i)+12;if(left+tw>r.width)left=x(i)-12-tw;tip.style.left=left+'px';tip.classList.add('on');
+});
+s.addEventListener('pointerleave',()=>{tip.classList.remove('on');const xh=s.querySelector('#xh');xh&&xh.setAttribute('opacity',0)});
+
+/* walk-through: sticky stage on wide screens, inline demos on phones */
+const stepsEl=document.getElementById('steps'),steps=[...stepsEl.querySelectorAll('.step')],stage=document.getElementById('stage'),rail=stepsEl.querySelector('.rail');
+const staged=steps.map(st=>{const c=st.querySelector('.demo').cloneNode(true);stage.appendChild(c);return c});
+const setAct=i=>{
+ steps.forEach((st,k)=>st.classList.toggle('act',k===i));
+ staged.forEach((d,k)=>{d.classList.toggle('vis',k===i);if(k===i)d.classList.add('on')});
+ const r0=steps[0].offsetTop,ri=steps[i].offsetTop;rail.style.height=(ri-r0+14)+'px';
+};
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setAct(steps.indexOf(e.target))}),{rootMargin:'-45% 0px -50% 0px'});
+steps.forEach(st=>sio.observe(st));setAct(0);
+const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');dio.unobserve(e.target)}}),{threshold:.4});
+steps.forEach(st=>dio.observe(st.querySelector('.demo')));
+if(reduced())document.querySelectorAll('.demo').forEach(d=>d.classList.add('on'));
+})();
 </script>
 </body>
 </html>
