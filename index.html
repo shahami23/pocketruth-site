@@ -29,7 +29,7 @@
  --rule:light-dark(#E7DECF,#3D2E35);--rule2:light-dark(#CDBFA6,#574650);
  --ink:light-dark(#1B1A17,#ECE6DA);--ink2:light-dark(#5C5950,#A89F93);
  --head:light-dark(#5B1A2B,#EADFC8);--acc:light-dark(#0F6B71,#56C8CC);--acc-soft:light-dark(#E4F4F4,#143A3C);--line:light-dark(#1F8F94,#2FB3B8);
- --ok:light-dark(#1B7239,#5FBF7E);--pend:light-dark(#8C5807,#E3A24A);
+ --ok:light-dark(#1B7239,#5FBF7E);--pend:light-dark(#8C5807,#E3A24A);--adv:light-dark(#B42318,#F0776A);
  --btn:light-dark(#5B1A2B,#2FB3B8);--btn-ink:light-dark(#FFFFFF,#1B1A17);
  --logo-r:light-dark(#5B1A2B,#EADFC8);
  --gut:max(5vw,16px);--ease:cubic-bezier(.22,.61,.36,1)}
@@ -114,6 +114,81 @@ a{color:var(--acc);text-underline-offset:3px}
 .chain span.on::before{background:currentColor}
 .chain span.now{border-color:var(--pend);color:var(--pend)}
 .note{font-size:13px;color:var(--ink2);margin:10px 0 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* rotating hero panels */
+.tabsbar{display:flex;align-items:flex-end;gap:14px;margin-bottom:12px}
+.tabs{display:flex;gap:20px;flex:1;min-width:0}
+.tabs button{appearance:none;background:none;border:0;padding:8px 0 10px;font:500 14.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--ink2);cursor:pointer;position:relative;white-space:nowrap;min-height:40px}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--head)}
+.tabs .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line);transform:scaleX(0);transform-origin:left;z-index:1}
+.show.paused .tabs [aria-selected=true] .prog{transform:none!important}
+.pz{flex:none;width:34px;height:34px;margin-bottom:4px;border:1px solid var(--rule2);border-radius:50%;background:var(--white);color:var(--ink2);display:grid;place-items:center;cursor:pointer;padding:0}
+.pz:hover{color:var(--ink);border-color:var(--ink2)}
+.pz svg{width:12px;height:12px}.pz .iy,.show.paused .pz .ip{display:none}.show.paused .pz .iy{display:block}
+.slides{display:grid}
+.sl{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
+.sl.on{opacity:1;visibility:visible;transition:opacity .45s var(--ease) .1s}
+
+/* cohorts */
+.coh{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;font-size:13px;margin:2px -3px 0;width:calc(100% + 6px)}
+.coh th{font-weight:500;color:var(--ink2);font-size:12px;text-align:center;padding:0 0 2px}
+.coh th[scope=row]{text-align:left;width:50px;white-space:nowrap;padding:0}
+.coh thead th.m12{color:var(--acc);font-weight:600}
+.coh td{text-align:center;padding:8px 0;border-radius:3px;background:color-mix(in srgb,var(--line) var(--p),var(--white));line-height:1.2}
+.coh td.e{background:transparent}
+.coh td.m12{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.cohx{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink2);margin:6px 0 0;padding-left:52px}
+.cohx .k12{display:inline-flex;align-items:center;gap:6px;color:var(--acc)}
+.cohx .k12::before{content:"";width:12px;height:10px;border:1.5px solid var(--acc);border-radius:2px}
+.js .coh td:not(.e){opacity:0;transform:scale(.8);transition:opacity .35s var(--ease) calc(var(--c)*.3s + .15s),transform .35s var(--ease) calc(var(--c)*.3s + .15s),box-shadow .4s 2.2s}
+.js .coh td.m12{box-shadow:inset 0 0 0 1.5px transparent}
+.js .coh.go td:not(.e){opacity:1;transform:none}
+.js .coh.go td.m12{box-shadow:inset 0 0 0 1.5px var(--acc)}
+
+/* board pack */
+.deck{container-type:inline-size;margin:2px 14px 0 0}
+.stack{position:relative;aspect-ratio:16/9;perspective:1000px}
+.stack::before,.stack::after{content:"";position:absolute;inset:0;border:1px solid var(--rule);border-radius:4px;background:var(--white)}
+.stack::before{transform:translate(7px,7px)}.stack::after{transform:translate(14px,14px);opacity:.6;z-index:-1}
+.sd{position:absolute;inset:0;z-index:1;background:var(--white);border:1px solid var(--rule2);border-radius:4px;padding:5cqw 5.5cqw;font-size:max(10.5px,3.1cqw);line-height:1.35;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateX(7%) rotateY(-12deg);transform-origin:left center;transition:opacity .45s var(--ease),transform .6s var(--ease);box-shadow:0 10px 24px -18px rgba(0,0,0,.35)}
+.sd.past{transform:translateX(-7%) rotateY(10deg);transform-origin:right center}
+.sd.cur{opacity:1;transform:none}
+.sd h4{font:600 max(14px,4.8cqw)/1.15 "Source Serif 4",Georgia,serif;color:var(--head);margin:0 0 2.4cqw;letter-spacing:-.01em}
+.sd .ss{margin:-1cqw 0 1.6cqw;color:var(--ink2);font-size:max(9.5px,2.6cqw)}
+.sd.cv{background:#5B1A2B;border-color:#5B1A2B;color:#EADFC8;display:flex;flex-direction:column;justify-content:space-between}
+.sd.cv svg{width:max(30px,9cqw);height:auto;display:block}
+.sd.cv b{display:block;font:600 max(20px,7cqw)/1.05 "Source Serif 4",Georgia,serif}
+.sd.cv span{display:block;color:#C9B79A;margin-top:1cqw}
+.sd.cv small{color:#C9B79A;font-size:max(9.5px,2.5cqw)}
+.rw{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.3fr);gap:3cqw;align-items:baseline;padding:1.5cqw 0;border-bottom:1px solid var(--rule)}
+.rw span{color:var(--ink2)}.rw b{font-weight:600;text-align:right}.rw em{font-style:normal;color:var(--ink2)}.rw em.fav{color:var(--ok)}
+.sd .ch{display:block;width:100%;flex:1 1 0;min-height:0;overflow:visible}
+.dc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2.4cqw;align-items:start;padding:2cqw 0;border-bottom:1px solid var(--rule)}
+.dc span{color:var(--ink2)}.dc span b{display:block;color:var(--ink);font-weight:600}
+.dc i{width:max(13px,3.6cqw);height:max(13px,3.6cqw);border:1.5px solid var(--ok);border-radius:3px;margin-top:.4cqw;position:relative;background:var(--ok)}
+.dc i::after{content:"";position:absolute;left:22%;top:24%;width:50%;height:28%;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.dc em{font-style:normal;color:var(--ok);font-weight:600;font-size:max(9.5px,2.6cqw)}
+.js .sd .rw,.js .sd .dc{opacity:0;transform:translateY(4px);transition:opacity .35s var(--ease) calc(.25s + var(--i)*.22s),transform .35s var(--ease) calc(.25s + var(--i)*.22s)}
+.js .sd.cur .rw,.js .sd.cur .dc{opacity:1;transform:none}
+.js .sd .dc i{background:transparent;transition:background .3s calc(.7s + var(--i)*.22s)}.js .sd .dc i::after{opacity:0;transition:opacity .2s calc(.75s + var(--i)*.22s)}
+.js .sd.cur .dc i{background:var(--ok)}.js .sd.cur .dc i::after{opacity:1}
+.js .sd .vl{opacity:0;transition:opacity .3s calc(.6s + var(--i)*.1s)}.js .sd.cur .vl{opacity:1}
+.js .sd .bar.neg{transform-origin:top}
+.js .sd .bar{transform:scaleY(0);transform-box:fill-box;transform-origin:bottom;transition:transform .5s var(--ease) calc(.2s + var(--i)*.1s)}
+.js .sd.cur .bar{transform:none}
+.js .sd .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--ease) .25s}
+.js .sd.cur .ln{stroke-dashoffset:0}
+.js .sd .dot{opacity:0;transition:opacity .3s 1.2s}.js .sd.cur .dot{opacity:1}
+@container (max-width:420px){.sd .ss .xt{display:none}.sd h4{margin-bottom:1.6cqw}}
+.thumbs{display:flex;align-items:center;gap:7px;margin-top:20px}
+.thumbs .t{width:42px;height:24px;padding:0;border:1px solid var(--rule2);border-radius:2px;background:var(--white);cursor:pointer;position:relative}
+.thumbs .t::before{content:"";position:absolute;left:5px;right:12px;top:5px;height:2px;background:var(--rule2)}
+.thumbs .t.cv{background:#5B1A2B;border-color:#5B1A2B}.thumbs .t.cv::before{background:#C9B79A}
+.thumbs .t[aria-current=true]{outline:2px solid var(--line);outline-offset:2px}
+.thumbs .cnt{margin-left:auto;font-size:12.5px;color:var(--ink2);white-space:nowrap}
 
 /* section heads */
 .sh{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:16px;margin-bottom:clamp(26px,3vw,40px)}
@@ -276,7 +351,8 @@ footer a{color:var(--on)}
  .js .step{min-height:min(54vh,520px);padding-bottom:0}
  .js .step:last-child{min-height:0;padding-bottom:12vh}
  .js .step .n,.js .step h3,.js .step p{transition:opacity .4s}
- .js .step:not(.act) h3,.js .step:not(.act) p{opacity:.4}
+ .js .step h3{transition:color .4s}
+ .js .step:not(.act) h3{color:var(--ink2)}
 }
 .step.act::before{background:var(--line);border-color:var(--line)}
 
@@ -287,6 +363,9 @@ footer a{color:var(--on)}
  footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
+ .tabs{gap:16px}.tabs button{font-size:14px}
+ .coh{font-size:12px}.coh td{padding:7px 0}.coh th[scope=row]{width:44px}.cohx{padding-left:46px}
+ .thumbs .t{width:36px}
  .grid3,.grid4,ul.ticks{grid-template-columns:minmax(0,1fr)}
  .tile b{font-size:19px}
  .tile{padding-right:8px}.tile+.tile{padding-left:8px}
@@ -302,6 +381,11 @@ footer a{color:var(--on)}
  *,*::before,*::after{transition:none!important;animation:none!important}
  .js .rv{opacity:1;transform:none}
  .js .sh .dr,.js .ledger .row:last-child::after,.js .price .amt::after{transform:none}
+ .js .coh td:not(.e),.js .sd .rw,.js .sd .dc{opacity:1;transform:none}
+ .js .coh td.m12{box-shadow:inset 0 0 0 1.5px var(--acc)}
+ .js .sd .bar{transform:none}.js .sd .vl{opacity:1}.js .sd .ln{stroke-dashoffset:0}.js .sd .dot{opacity:1}
+ .js .sd .dc i{background:var(--ok)}.js .sd .dc i::after{opacity:1}
+ .pz{display:none}
 }
 </style>
 </head>
@@ -327,9 +411,19 @@ footer a{color:var(--on)}
   <div class="ctas"><a class="btn" href="https://bookings.cloud.microsoft/book/meetpocketruth@NETORGFT21358408.onmicrosoft.com/">Book a 30-minute call</a><span class="places">Five founding-client places for early 2027</span></div>
  </div>
  <div>
-  <figure class="pack" style="margin:0" aria-label="Sample 13-week cash forecast with three scenarios">
-   <header><b>13-week cash forecast</b><span>Example Ltd · actuals to 14 Dec</span></header>
-   <div class="body">
+  <figure class="show" id="show" aria-roledescription="carousel" aria-label="Illustrative outputs: cash forecast, customer cohorts and board pack" style="margin:0">
+   <div class="tabsbar">
+    <div class="tabs" role="tablist" aria-label="Illustrative outputs">
+     <button type="button" role="tab" id="tb0" aria-controls="sl0" aria-selected="true">Cash forecast<i class="prog" aria-hidden="true"></i></button>
+     <button type="button" role="tab" id="tb1" aria-controls="sl1" aria-selected="false" tabindex="-1">Cohorts<i class="prog" aria-hidden="true"></i></button>
+     <button type="button" role="tab" id="tb2" aria-controls="sl2" aria-selected="false" tabindex="-1">Board pack<i class="prog" aria-hidden="true"></i></button>
+    </div>
+    <button type="button" class="pz" id="pz" aria-label="Pause rotation"><svg class="ip" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" fill="currentColor"/><rect x="7.1" y="2" width="2.4" height="8" fill="currentColor"/></svg><svg class="iy" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2l6 4-6 4z" fill="currentColor"/></svg></button>
+   </div>
+   <div class="slides">
+    <div class="pack sl on" id="sl0" role="tabpanel" aria-labelledby="tb0">
+     <header><b>13-week cash forecast</b><span>Example Ltd · actuals to 14 Dec</span></header>
+     <div class="body">
     <div class="tiles">
      <div class="tile"><small>Cash, 14 Dec</small><b>£1.31m</b><i>reconciled to bank</i></div>
      <div class="tile"><small>Low point, base</small><b>£0.98m</b><i>w/c 8 Feb</i></div>
@@ -339,6 +433,48 @@ footer a{color:var(--on)}
     <div class="psub">Weekly closing cash, £m · actuals to 14 Dec, forecast to 1 Mar 2027</div>
     <div class="fig" id="cashfig" role="img" aria-label="Actual cash fell from £1.42m on 4 December to £1.31m on 14 December. From there three scenarios run to 1 March: upside ends near £1.42m, base reaches a low of £0.98m, downside a low of £0.61m, all above the £0.5m covenant."><div class="tip" id="tip" aria-hidden="true"></div></div>
     <div class="chain" id="chain"><span class="on" style="--d:0s">Prepared</span><span class="on" style="--d:.25s">Reviewed by CFO</span><span class="on" style="--d:.5s">Approved by you</span><span class="now" style="--d:.75s">Sent to board</span></div>
+   </div>
+    </div>
+    <div class="pack sl" id="sl1" role="tabpanel" aria-labelledby="tb1">
+     <header><b>Customer cohort analysis</b><span>Example Ltd · quarters to Sep 2026</span></header>
+     <div class="body">
+      <div class="tiles">
+       <div class="tile"><small>Net revenue retention</small><b>112%</b><i>at 12 months</i></div>
+       <div class="tile"><small>Customers retained</small><b>94%</b><i>at 12 months</i></div>
+       <div class="tile"><small>Expansion revenue</small><b>£38k</b><i>last quarter</i></div>
+      </div>
+      <div class="ptitle">Later cohorts expand sooner</div>
+      <div class="psub">Revenue by quarter since joining, % of each cohort's first-quarter revenue</div>
+      <table class="coh" id="coh"><caption class="sr">Revenue retained by quarterly customer cohort, as a percentage of first-quarter revenue. Cohorts from Q2 2025 to Q3 2026; at 12 months the Q2 2025 cohort is at 111% and the Q3 2025 cohort at 113%.</caption>
+       <thead><tr><th scope="col"><span class="sr">Cohort</span></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col" class="m12">5<span class="sr"> (12 months)</span></th><th scope="col">6</th></tr></thead>
+       <tbody><tr><th scope="row">Q2 25</th><td style="--c:0;--p:17%">100</td><td style="--c:1;--p:9%">97</td><td style="--c:2;--p:20%">101</td><td style="--c:3;--p:32%">105</td><td style="--c:4;--p:49%" class=m12>111</td><td style="--c:5;--p:58%">114</td></tr><tr><th scope="row">Q3 25</th><td style="--c:0;--p:17%">100</td><td style="--c:1;--p:14%">99</td><td style="--c:2;--p:29%">104</td><td style="--c:3;--p:41%">108</td><td style="--c:4;--p:55%" class=m12>113</td><td class="e"></td></tr><tr><th scope="row">Q4 25</th><td style="--c:0;--p:17%">100</td><td style="--c:1;--p:20%">101</td><td style="--c:2;--p:35%">106</td><td style="--c:3;--p:46%">110</td><td class="e"></td><td class="e"></td></tr><tr><th scope="row">Q1 26</th><td style="--c:0;--p:17%">100</td><td style="--c:1;--p:23%">102</td><td style="--c:2;--p:41%">108</td><td class="e"></td><td class="e"></td><td class="e"></td></tr><tr><th scope="row">Q2 26</th><td style="--c:0;--p:17%">100</td><td style="--c:1;--p:29%">104</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td></tr><tr><th scope="row">Q3 26</th><td style="--c:0;--p:17%">100</td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td><td class="e"></td></tr></tbody>
+      </table>
+      <p class="cohx"><span>Quarters since joining</span><span class="k12">12 months on</span></p>
+     </div>
+    </div>
+    <div class="pack sl" id="sl2" role="tabpanel" aria-labelledby="tb2">
+     <header><b>Board pack</b><span>Example Ltd · November 2026</span></header>
+     <div class="body">
+      <p class="sr">A five-slide template board pack: cover; November in brief, with revenue of £412k, 4% ahead of budget; revenue against budget for six months; cash and runway; and two decisions for the board.</p>
+      <div class="deck" aria-hidden="true">
+       <div class="stack" id="stack">
+        <div class="sd cv"><div><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#EADFC8" d="M25.691 70V65.708L32.351 65.338Q32.351 63.858 32.351 62.452V28.412Q32.351 27.006 32.351 25.6L25.691 25.156V20.864H49.075Q58.399 20.864 63.394 24.157Q68.389 27.45 68.389 33.37Q68.389 36.7 66.465 39.253Q64.541 41.806 60.841 43.323Q57.141 44.84 51.887 45.062V45.506Q55.143 45.58 57.437 46.135Q59.731 46.69 61.285 47.837Q62.839 48.984 63.838 50.908Q64.837 52.832 65.503 55.718L68.019 65.264L74.309 65.856V70Q73.273 70.222 72.2 70.407Q71.127 70.592 69.906 70.703Q68.685 70.814 67.279 70.814Q62.839 70.814 60.471 69.26Q58.103 67.706 57.289 63.858L55.217 54.682Q54.625 51.87 53.589 50.353Q52.553 48.836 50.925 48.207Q49.297 47.578 46.781 47.578H42.415V54.608Q42.415 58.53 42.489 62.304Q42.489 63.858 42.489 65.338L49.075 65.708V70ZM42.415 43.434H47.447Q51.221 43.434 53.589 42.25Q55.957 41.066 57.104 38.92Q58.251 36.774 58.251 33.962Q58.251 29.522 55.661 27.376Q53.071 25.23 47.743 25.23H42.489Q42.489 26.858 42.489 28.486Q42.415 32.334 42.415 36.182Z"/><rect fill="#2FB3B8" x="24" y="80" width="52" height="3.5"/><rect fill="#2FB3B8" x="24" y="87" width="52" height="3.5"/></svg></div><div><b>Example Ltd</b><span>Board pack · November 2026</span></div><small>Prepared in PocketRuth · approved 12 Dec 2026</small></div>
+        <div class="sd"><h4>November in brief</h4>
+         <div class="rw" style="--i:0"><span>Revenue</span><b>£412k</b><em class="fav">+4% vs budget</em></div>
+         <div class="rw" style="--i:1"><span>EBITDA</span><b>£58k</b><em class="fav">+£9k vs budget</em></div>
+         <div class="rw" style="--i:2"><span>Cash</span><b>£1.31m</b><em>above covenant in all cases</em></div>
+         <div class="rw" style="--i:3"><span>For decision</span><b>2 items</b><em>hiring plan; overdraft renewal</em></div></div>
+        <div class="sd"><h4>Revenue ahead of budget for a third month</h4><p class="ss">Revenue against budget, £k by month<span class="xt"> · Nov £412k against £396k</span></p><svg viewBox="0 6 300 118" class="ch"><line x1="20" x2="290" y1="62" y2="62" stroke="var(--ink2)" stroke-width="1"/><rect class="bar neg" style="--i:0" x="30" y="62.0" width="26" height="20.8" fill="var(--adv)"/><text class="vl" style="--i:0" x="43" y="94.8" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--adv)">−8</text><text x="43" y="119" text-anchor="middle" font-size="12" fill="var(--ink2)">Jun</text><rect class="bar neg" style="--i:1" x="74" y="62.0" width="26" height="10.4" fill="var(--adv)"/><text class="vl" style="--i:1" x="87" y="84.4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--adv)">−4</text><text x="87" y="119" text-anchor="middle" font-size="12" fill="var(--ink2)">Jul</text><rect class="bar neg" style="--i:2" x="118" y="62.0" width="26" height="5.2" fill="var(--adv)"/><text class="vl" style="--i:2" x="131" y="79.2" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--adv)">−2</text><text x="131" y="119" text-anchor="middle" font-size="12" fill="var(--ink2)">Aug</text><rect class="bar" style="--i:3" x="162" y="59.4" width="26" height="2.6" fill="var(--ok)"/><text class="vl" style="--i:3" x="175" y="54.4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ok)">+1</text><text x="175" y="119" text-anchor="middle" font-size="12" fill="var(--ink2)">Sep</text><rect class="bar" style="--i:4" x="206" y="38.6" width="26" height="23.4" fill="var(--ok)"/><text class="vl" style="--i:4" x="219" y="33.6" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ok)">+9</text><text x="219" y="119" text-anchor="middle" font-size="12" fill="var(--ink2)">Oct</text><rect class="bar" style="--i:5" x="250" y="20.4" width="26" height="41.6" fill="var(--ok)"/><text class="vl" style="--i:5" x="263" y="15.4" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ok)">+16</text><text x="263" y="119" text-anchor="middle" font-size="12" fill="var(--ink2)">Nov</text></svg></div>
+        <div class="sd"><h4>Cash stays above the covenant</h4><p class="ss">Weekly closing cash, £m · base case to 1 Mar 2027</p><svg viewBox="0 0 300 120" class="ch"><line x1="10" x2="290" y1="96" y2="96" stroke="var(--pend)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="290" y="112" text-anchor="end" font-size="12" fill="var(--pend)">Covenant £0.5m</text><polyline class="ln" pathLength="1" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" points="10,20 31,27 53,34 74,32 96,46 117,52 139,43 160,57 182,65 203,64 225,73 246,59 268,68 290,61"/><circle class="dot" cx="225" cy="73" r="3.5" fill="var(--acc)"/><text class="dot" x="225" y="88" text-anchor="middle" font-size="12" fill="var(--acc)">Low £0.98m</text></svg></div>
+        <div class="sd"><h4>Decisions for the board</h4>
+         <div class="dc" style="--i:0"><i></i><span><b>Two engineering hires from February</b>About £140k a year; runway stays above 18 months</span><em>Approved</em></div>
+         <div class="dc" style="--i:1"><i></i><span><b>Renew the £500k overdraft facility</b>Same terms for 12 months</span><em>Approved</em></div></div>
+       </div>
+      </div>
+      <div class="thumbs" id="thumbs"><button type="button" class="t cv" aria-label="Show slide 1, cover"></button><button type="button" class="t" aria-label="Show slide 2, November in brief"></button><button type="button" class="t" aria-label="Show slide 3, revenue"></button><button type="button" class="t" aria-label="Show slide 4, cash"></button><button type="button" class="t" aria-label="Show slide 5, decisions"></button><span class="cnt" id="cnt" aria-hidden="true">Slide 1 of 5</span></div>
+      <div class="chain"><span class="on">Prepared</span><span class="on">Reviewed by CFO</span><span class="on">Approved by you</span><span class="now">Sent to board</span></div>
+     </div>
+    </div>
    </div>
   </figure>
   <p class="note">Illustrative. Sample figures.</p>
@@ -508,23 +644,75 @@ const draw=()=>{
 };
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const play=()=>{
- if(played)return;played=true;
+ if(!geo)return;played=true;
  const {x,W}=geo,rA=s.querySelector('#rA'),rF=s.querySelector('#rF'),rC=s.querySelector('#rC'),g0=s.querySelector('.g0'),gL=s.querySelector('.gL');
- g0.style.opacity=1;
- chain.classList.add('anim');const cs=[...chain.children];cs.forEach(c=>{c.dataset.c=c.className;c.className=''});
- const t0=performance.now();
+ g0.style.transition='opacity .6s';g0.style.opacity=1;gL.style.transition='none';gL.style.opacity=0;
+ [rA,rF,rC].forEach(r=>r.setAttribute('width',0));
+ chain.classList.add('anim');const cs=[...chain.children];cs.forEach(c=>{if(c.dataset.c===undefined)c.dataset.c=c.className;c.className=''});
+ const t0=performance.now(),run=++playId;
  const seg=(t,a,d)=>Math.min(1,Math.max(0,(t-a)/d));
- const step=n=>{const t=n-t0;
+ const step=n=>{if(run!==playId)return;const t=n-t0;
   rC.setAttribute('width',W*ease(seg(t,250,700)));
   rA.setAttribute('width',(x(T)+4)*ease(seg(t,650,600)));
   rF.setAttribute('width',(W-x(T))*ease(seg(t,1250,1300)));
-  if(t>2300){gL.style.opacity=1;cs.forEach(c=>c.className=c.dataset.c)}
+  if(t>2300){gL.style.transition='opacity .6s';gL.style.opacity=1;cs.forEach(c=>c.className=c.dataset.c)}
   if(t<2700)requestAnimationFrame(step);
  };requestAnimationFrame(step);
 };
+let playId=0;
 new ResizeObserver(draw).observe(s);
-const goChart=()=>{if(!reduced())setTimeout(play,250)};
-const hio=new IntersectionObserver(es=>{if(es[0].isIntersecting){hio.disconnect();D.classList.contains('intro')?addEventListener('introdone',goChart,{once:true}):goChart()}},{threshold:.35});
+
+/* hero panels: cash forecast, cohorts, board pack, on rotation */
+const show=document.getElementById('show'),tabs=[...show.querySelectorAll('[role=tab]')],panes=[...show.querySelectorAll('.sl')];
+const progs=tabs.map(t=>t.querySelector('.prog')),pz=document.getElementById('pz'),coh=document.getElementById('coh');
+const sds=[...document.querySelectorAll('#stack .sd')],thumbs=[...document.querySelectorAll('#thumbs .t')],cnt=document.getElementById('cnt');
+const DUR=[9500,9000,10000],SLIDE=1900;
+let cur=0,t=0,deckI=-1,chose=false,paused=reduced(),hover=false,focusIn=false,inView=false,started=false,last=0,raf=0;
+const setPaused=v=>{paused=v;show.classList.toggle('paused',v);pz.setAttribute('aria-label',v?'Play rotation':'Pause rotation')};
+setPaused(paused);
+const setDeck=i=>{deckI=i;sds.forEach((d,k)=>{d.classList.toggle('cur',k===i);d.classList.toggle('past',k<i)});thumbs.forEach((b,k)=>b.setAttribute('aria-current',k===i));cnt.textContent=`Slide ${i+1} of 5`};
+const enter=[
+ ()=>{reduced()?(played=true,draw()):play()},
+ ()=>{coh.classList.remove('go');void coh.offsetWidth;coh.classList.add('go')},
+ ()=>{setDeck(-1);void show.offsetWidth;setDeck(0)}
+];
+const select=(i,user)=>{
+ cur=i;t=0;
+ tabs.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+ panes.forEach((p,k)=>{p.classList.toggle('on',k===i);p.inert=k!==i});
+ progs.forEach(g=>g.style.transform='scaleX(0)');
+ enter[i]();
+ if(user){chose=true;setPaused(true)}
+};
+const held=()=>paused||hover||focusIn||!inView||document.hidden||!started;
+const loop=n=>{
+ const dt=last?Math.min(100,n-last):0;last=n;
+ if(!held()){
+  t+=dt;progs[cur].style.transform=`scaleX(${Math.min(1,t/DUR[cur])})`;
+  if(cur===2){const k=Math.min(4,Math.floor(t/SLIDE));if(k!==deckI)setDeck(k)}
+  if(t>=DUR[cur])select((cur+1)%3);
+ }
+ raf=inView?requestAnimationFrame(loop):0;
+};
+const wake=()=>{if(!raf&&inView){last=0;raf=requestAnimationFrame(loop)}};
+tabs.forEach((b,k)=>b.addEventListener('click',()=>select(k,true)));
+show.querySelector('[role=tablist]').addEventListener('keydown',e=>{
+ const k={ArrowRight:(cur+1)%3,ArrowLeft:(cur+2)%3,Home:0,End:2}[e.key];
+ if(k===undefined)return;e.preventDefault();select(k,true);tabs[k].focus();
+});
+pz.addEventListener('click',()=>{setPaused(!paused);wake()});
+thumbs.forEach((b,k)=>b.addEventListener('click',()=>{chose=true;setDeck(k);setPaused(true)}));
+show.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+show.addEventListener('pointerleave',()=>{hover=false});
+show.addEventListener('focusin',()=>{focusIn=true});
+show.addEventListener('focusout',e=>{if(!show.contains(e.relatedTarget))focusIn=false});
+document.addEventListener('visibilitychange',()=>{last=0});
+if(reduced()){coh.classList.add('go');setDeck(0)}
+panes.forEach((p,k)=>{p.inert=k!==0});
+const begin=()=>{started=true;if(!chose)select(0);wake()};
+const goShow=()=>{reduced()?(started=true,chose||select(0)):setTimeout(begin,250)};
+new IntersectionObserver(es=>{inView=es[0].isIntersecting;wake()},{threshold:.25}).observe(show);
+const hio=new IntersectionObserver(es=>{if(es[0].isIntersecting){hio.disconnect();D.classList.contains('intro')?addEventListener('introdone',goShow,{once:true}):goShow()}},{threshold:.35});
 hio.observe(s);
 
 /* chart: read the week under the pointer */
