@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>PocketRuth Pro | An AI finance team for fractional CFOs</title>
-<meta name="description" content="PocketRuth Pro: Ruth, an AI finance team that prepares each client's close, reconciliations, forecasts and board packs for fractional CFOs to review. £50 a client a month.">
+<meta name="description" content="PocketRuth Pro: Ruth, an AI finance team that prepares each client's close, reconciliations, forecasts and board packs for fractional CFOs to review. £100 a client a month.">
 <meta property="og:title" content="PocketRuth Pro: an AI finance team for fractional CFOs">
-<meta property="og:description" content="More clients, without diluting the work. £50 a client a month.">
+<meta property="og:description" content="More clients, without diluting the work. £100 a client a month.">
 <meta property="og:image" content="https://pocketruth.ai/pocketruth-icon-512.png">
 <meta name="theme-color" content="#5B1A2B">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -194,7 +194,7 @@ footer p{margin:0 0 6px}footer a{color:var(--on)}
  <div>
   <p class="kick"><i aria-hidden="true"></i>For fractional CFOs and finance directors</p>
   <h1>Take on more clients without diluting the work</h1>
-  <p class="lede">PocketRuth Pro gives you Ruth, an AI finance team that prepares each client's close, reconciliations, forecasts and board packs from their own ledger. You review, correct and sign off. £50 a client a month.</p>
+  <p class="lede">PocketRuth Pro gives you Ruth, an AI finance team that prepares each client's close, reconciliations, forecasts and board packs from their own ledger. You review, correct and sign off. £100 a client a month.</p>
   <div class="ctas"><a class="btn" href="mailto:hello@pocketruth.ai?subject=PocketRuth%20Pro%20-%20register%20interest">Register interest</a><a class="t" href="#pricing">See pricing</a></div>
   <p class="soon">Preview. Opening to a small first group after our own pilot in early 2027.</p>
  </div>
@@ -253,7 +253,7 @@ footer p{margin:0 0 6px}footer a{color:var(--on)}
  <div class="rv">
   <span class="dr" aria-hidden="true"></span>
   <h2>One price per client</h2>
-  <p style="margin-top:22px"><span class="amt">£50</span></p>
+  <p style="margin-top:22px"><span class="amt">£100</span></p>
   <p class="per">a client a month, excluding VAT</p>
   <ul class="inc"><li>Ruth for every client you add</li><li>All the work listed above</li><li>Onboarding for each new client</li><li>One list of your clients and what awaits you</li></ul>
  </div>
@@ -261,7 +261,7 @@ footer p{margin:0 0 6px}footer a{color:var(--on)}
   <label for="n">Clients<output id="no" for="n">8</output></label>
   <input type="range" id="n" min="1" max="25" value="8" step="1">
   <div class="ticks" aria-hidden="true"><span>1</span><span>25</span></div>
-  <div class="tot"><b id="tot">£400</b><span id="tl">a month for 8 clients</span></div>
+  <div class="tot"><b id="tot">£800</b><span id="tl">a month for 8 clients</span></div>
   <p class="fine">Preview pricing, excluding VAT. Terms are confirmed before the first group starts.</p>
  </div>
 </div></section>
@@ -296,7 +296,7 @@ function cycle(){
  setInterval(()=>{if(document.hidden)return;const li=lis[k++%lis.length];li.classList.remove('pulse');void li.offsetWidth;li.classList.add('pulse')},2600);
 }
 const n=document.getElementById('n'),no=document.getElementById('no'),tot=document.getElementById('tot'),tl=document.getElementById('tl');
-const up=()=>{const v=+n.value;no.textContent=v;tot.textContent='£'+(v*50).toLocaleString('en-GB');tl.textContent=`a month for ${v} client${v>1?'s':''}`};
+const up=()=>{const v=+n.value;no.textContent=v;tot.textContent='£'+(v*100).toLocaleString('en-GB');tl.textContent=`a month for ${v} client${v>1?'s':''}`};
 n.addEventListener('input',up);up();
 }
 </script>
